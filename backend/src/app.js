@@ -24,24 +24,49 @@ function getAllowedOrigins() {
         .filter(Boolean);
 }
 
+// Allow same-origin requests (single-domain Vercel Services & `vercel dev`)
+// as well as explicit cross-origin URLs listed in FRONTEND_URL.
 app.use(
-    cors({
-        origin(origin, callback) {
-            // Allow non-browser clients (curl, server-to-server, health checks) without Origin header
-            if (!origin) return callback(null, true);
+    cors((req, callback) => {
+        const origin = req.header("Origin");
 
-            const normalizedOrigin = origin.replace(/\/+$/, "");
-            const allowedOrigins = getAllowedOrigins();
+        // Allow non-browser clients (curl, server-to-server, health checks) without Origin header
+        if (!origin) {
+            return callback(null, { origin: true });
+        }
 
-            if (allowedOrigins.includes(normalizedOrigin)) {
-                return callback(null, true);
+        const normalizedOrigin = origin.replace(/\/+$/, "");
+        const allowedOrigins = getAllowedOrigins();
+
+        if (allowedOrigins.includes(normalizedOrigin)) {
+            return callback(null, {
+                origin: normalizedOrigin,
+                methods: ["GET", "POST", "OPTIONS"],
+                allowedHeaders: ["Content-Type", "Idempotency-Key"],
+                credentials: false,
+            });
+        }
+
+        // Check same-origin (matching request Host / X-Forwarded-Host)
+        const host = req.header("x-forwarded-host") || req.header("host");
+        if (host) {
+            try {
+                const originHost = new URL(normalizedOrigin).host;
+                const firstHost = host.split(",")[0].trim();
+                if (originHost === firstHost) {
+                    return callback(null, {
+                        origin: normalizedOrigin,
+                        methods: ["GET", "POST", "OPTIONS"],
+                        allowedHeaders: ["Content-Type", "Idempotency-Key"],
+                        credentials: false,
+                    });
+                }
+            } catch {
+                // Invalid Origin URL falls through to CORS rejection
             }
+        }
 
-            return callback(new Error("Not allowed by CORS"));
-        },
-        methods: ["GET", "POST", "OPTIONS"],
-        allowedHeaders: ["Content-Type", "Idempotency-Key"],
-        credentials: false,
+        return callback(new Error("Not allowed by CORS"));
     })
 );
 
