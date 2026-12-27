@@ -1,10 +1,10 @@
 import React from "react";
-import digitalSocial from "../../assets/capabilities/digitalSocial.png";
-import printImg from "../../assets/capabilities/print.png";
-import outdoorImg from "../../assets/capabilities/outdoor.png";
-import posmRetailImg from "../../assets/capabilities/posm-retail.png";
-import languagesImg from "../../assets/capabilities/languages.png";
-import videoImg from "../../assets/capabilities/video.png";
+import digitalSocial from "../../assets/capabilities/digitalSocial.webp";
+import printImg from "../../assets/capabilities/print.webp";
+import outdoorImg from "../../assets/capabilities/outdoor.webp";
+import posmRetailImg from "../../assets/capabilities/posm-retail.webp";
+import languagesImg from "../../assets/capabilities/languages.webp";
+import videoImg from "../../assets/capabilities/video.webp";
 
 export default function Capabilities() {
     return (

@@ -1,5 +1,5 @@
 import React from "react";
-import heroDiagram from "../../assets/hero/hero.png"; // apni right side wali puri image yahan import karein
+import heroDiagram from "../../assets/hero/hero.webp"; // apni right side wali puri image yahan import karein
 
 const trustPoints = [
     "Fast pilot",

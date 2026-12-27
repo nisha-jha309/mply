@@ -2,10 +2,17 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import dotenv from "dotenv";
+import path from "path";
+import { fileURLToPath } from "url";
 import pilotSubmissionRoutes from "./routes/pilotSubmission.routes.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load backend/.env locally regardless of current working directory.
+// Existing process.env values (e.g. Vercel Project Settings) are never overwritten.
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const app = express();
 

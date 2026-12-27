@@ -1,10 +1,10 @@
 import React from "react";
-import jcbLogo from "../../assets/logos/jcb.png";
-import suryaLogo from "../../assets/logos/surya.png";
-import nissanLogo from "../../assets/logos/nisaan.png";
-import nokiaLogo from "../../assets/logos/nokia.png";
-import cocaColaLogo from "../../assets/logos/coca-cola.png";
-import tecnoLogo from "../../assets/logos/tecno.png";
+import jcbLogo from "../../assets/logos/jcb.webp";
+import suryaLogo from "../../assets/logos/surya.webp";
+import nissanLogo from "../../assets/logos/nisaan.webp";
+import nokiaLogo from "../../assets/logos/nokia.webp";
+import cocaColaLogo from "../../assets/logos/coca-cola.webp";
+import tecnoLogo from "../../assets/logos/tecno.webp";
 
 const brandLogos = [
     { name: "JCB", src: jcbLogo },

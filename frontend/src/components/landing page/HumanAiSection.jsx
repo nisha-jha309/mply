@@ -1,5 +1,5 @@
 import React from "react";
-import humanAiImg from "../../assets/human-ai.png"; // apni image ka exact path/name yahan set karein
+import humanAiImg from "../../assets/human-ai.webp"; // apni image ka exact path/name yahan set karein
 
 const features = [
     {
